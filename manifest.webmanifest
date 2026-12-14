@@ -1,0 +1,16 @@
+{
+  "name": "진주면사무소국시집 AI 매니저",
+  "short_name": "국시집 AI",
+  "description": "사진 한 장으로 네이버 소식·인스타 피드·매장 POP·리뷰 답글을 만드는 식당 전용 AI 매니저",
+  "lang": "ko",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#fbf6ec",
+  "theme_color": "#a3352b",
+  "icons": [
+    { "src": "assets/logo.png", "sizes": "600x600", "type": "image/png", "purpose": "any" },
+    { "src": "assets/logo.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" }
+  ]
+}
