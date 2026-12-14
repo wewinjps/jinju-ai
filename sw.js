@@ -22,9 +22,22 @@ self.addEventListener("activate", (e) => {
   );
 });
 
+/* 화면(index.html)은 항상 새 것을 먼저 받는다 — 앱을 고쳐 올리면 다음에 열 때 바로 반영된다.
+   사진·로고 같은 고정 파일은 캐시에서 먼저 준다(빠름). 오프라인이면 캐시로 연다. */
 self.addEventListener("fetch", (e) => {
   const url = new URL(e.request.url);
   if (e.request.method !== "GET" || url.origin !== location.origin) return;
+  const isPage = e.request.mode === "navigate" || /\.html?$/.test(url.pathname) || url.pathname.endsWith("/");
+  if (isPage) {
+    e.respondWith(
+      fetch(e.request).then((res) => {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put(e.request, copy)).catch(() => {});
+        return res;
+      }).catch(() => caches.match(e.request).then((hit) => hit || caches.match("./index.html")))
+    );
+    return;
+  }
   e.respondWith(
     caches.match(e.request).then((hit) => hit || fetch(e.request).then((res) => {
       const copy = res.clone();

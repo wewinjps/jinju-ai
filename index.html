@@ -592,7 +592,8 @@ function extractJson(text) {
 /* 화면은 우리 서버(api/generate)만 부른다. 무료 키는 서버 쪽에만 있고, 화면·파일에는 없다. */
 async function gemini(parts, { temperature = 0.8, json = true, models = null } = {}) {
   const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 13000);
+  /* 서버는 24초까지 기다린다 — 화면은 22초에서 끊고 기본 문구로 안전하게 넘어간다. */
+  const timer = setTimeout(() => ctrl.abort(), 22000);
   let res;
   try {
     res = await fetch(API_BASE + "/generate", {
