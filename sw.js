@@ -1,5 +1,5 @@
 /* 진주면사무소국시집 AI 매니저 — 오프라인 캐시 (앱 껍데기 + 사진) */
-const CACHE = "jinju-ai-web-v1-u1217c";
+const CACHE = "jinju-ai-web-v1-u1217d";
 const ASSETS = [
   "./",
   "./index.html",
